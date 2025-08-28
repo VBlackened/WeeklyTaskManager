@@ -1,0 +1,61 @@
+﻿<Window x:Class="WeeklyTaskManager.MainWindow"
+        xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        xmlns:local="clr-namespace:WeeklyTaskManager.ViewModel"
+        Title="WeeklyTaskManager" Height="370" Width="655" FontFamily="Bahnschrift">
+
+    <Window.DataContext>
+        <local:TaskViewModel/>
+    </Window.DataContext>
+    
+    <Grid>
+        <Grid.ColumnDefinitions>
+            <ColumnDefinition Width="Auto"/>
+            <ColumnDefinition Width="*"/>
+        </Grid.ColumnDefinitions>
+
+        <StackPanel Grid.Column="0">
+            <ComboBox x:Name="cmbDays" FontSize="16" Height="auto" Width="200" 
+                      HorizontalAlignment="Left" VerticalAlignment="Top" Margin="8,0,8,8" 
+                      ItemsSource="{Binding Days}" SelectedItem="{Binding SelectedDay, Mode=TwoWay}">
+            </ComboBox>
+
+            <TextBox x:Name="tbTask" Text="{Binding NewTaskDesc, UpdateSourceTrigger=PropertyChanged}"
+                     Grid.Column="0" Width="200" Height="auto" Margin="0,10,0,0" TextWrapping="Wrap" FontSize="16"/>
+
+            <Button x:Name="btnAdd" Command="{Binding AddTaskCommand}" Grid.Column="0" 
+                    Content="Add" FontWeight="Bold" Width="100" Height="25" Margin="8,10,8,8"/>
+
+            <StackPanel Orientation="Horizontal" Margin="0,10,0,0" HorizontalAlignment="Center">
+                <Button Content="Load" Command="{Binding LoadCommand}" Width="80" Margin="0,0,5,0"/>
+                <Button Content="Save" Command="{Binding SaveCommand}" Width="80"/>
+            </StackPanel>
+        </StackPanel>
+
+        <ListBox x:Name="lstTasks" ItemsSource="{Binding FilteredTasks}" Grid.Column="1" 
+                 VerticalAlignment="Stretch" HorizontalAlignment="Stretch" Margin="0,0,10,10">
+            <ListBox.ItemTemplate>
+                <DataTemplate>
+                    <StackPanel Orientation="Horizontal">
+                        <CheckBox IsChecked="{Binding IsFinished, Mode=TwoWay}" Margin="0,0,5,0"/>
+
+                        <TextBlock Text="{Binding Desc}" TextWrapping="Wrap" Width="350" FontSize="16">
+                            <TextBlock.Style>
+                                <Style TargetType="TextBlock">
+                                    <Style.Triggers>
+                                        <DataTrigger Binding="{Binding IsFinished}" Value="True">
+                                            <Setter Property="TextDecorations" Value="Strikethrough"/>
+                                        </DataTrigger>
+                                    </Style.Triggers>
+                                </Style>
+                            </TextBlock.Style>
+                        </TextBlock>
+                    </StackPanel>
+                </DataTemplate>
+            </ListBox.ItemTemplate>
+            
+        </ListBox>
+
+
+    </Grid>
+</Window>
